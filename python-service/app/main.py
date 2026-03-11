@@ -1,12 +1,16 @@
 from fastapi import FastAPI
 
+from app.api.briefings import router as briefings_router
 from app.api.health import router as health_router
 from app.api.sample_items import router as sample_items_router
+from app.error_handlers import register_exception_handlers
 
 app = FastAPI(title="InsightOps Starter Service", version="0.1.0")
+register_exception_handlers(app)
 
 app.include_router(health_router)
 app.include_router(sample_items_router)
+app.include_router(briefings_router)
 
 
 @app.get("/")

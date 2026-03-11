@@ -28,4 +28,14 @@ export class QueueService {
   getQueuedJobs(): readonly EnqueuedJob[] {
     return this.jobs;
   }
+
+  dequeueByName<TPayload = unknown>(name: string): EnqueuedJob<TPayload> | null {
+    const jobIndex = this.jobs.findIndex((job) => job.name === name);
+    if (jobIndex === -1) {
+      return null;
+    }
+
+    const [job] = this.jobs.splice(jobIndex, 1);
+    return job as EnqueuedJob<TPayload>;
+  }
 }

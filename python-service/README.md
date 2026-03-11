@@ -8,10 +8,12 @@ This service includes:
 - SQLAlchemy wiring
 - Manual SQL migration runner
 - One small `sample_items` example feature
+- Briefing report generation feature (`/briefings`)
 - Jinja template wiring with a minimal base template
 - Pytest setup
 
-The assessment-specific briefing features are intentionally not implemented.
+The FastAPI briefing task is implemented with relational models, validation rules,
+service-layer formatting, and server-side rendered HTML output.
 
 ## Prerequisites
 
@@ -73,6 +75,29 @@ cd python-service
 source .venv/bin/activate
 python -m uvicorn app.main:app --reload --port 8000
 ```
+
+## Briefing API
+
+Implemented endpoints:
+
+- `POST /briefings`
+- `GET /briefings/{id}`
+- `POST /briefings/{id}/generate`
+- `GET /briefings/{id}/html`
+
+Behavior summary:
+
+- Stores structured briefing data in normalized relational tables
+- Validates required fields and business rules in Pydantic schemas
+- Generates report HTML via Jinja2 template rendering
+- Marks briefing as generated (`generated_at`) and persists rendered HTML
+
+Validation highlights:
+
+- `companyName`, `ticker`, `summary`, `recommendation` are required
+- `ticker` is normalized to uppercase
+- minimum 2 key points and minimum 1 risk
+- metric names must be unique within the same briefing
 
 ## Run Tests
 

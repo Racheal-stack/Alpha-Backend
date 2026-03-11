@@ -8,6 +8,8 @@ import {
 
 @Injectable()
 export class FakeSummarizationProvider implements SummarizationProvider {
+  readonly providerName = 'fake-summarization';
+
   async generateCandidateSummary(
     input: CandidateSummaryInput,
   ): Promise<CandidateSummaryResult> {

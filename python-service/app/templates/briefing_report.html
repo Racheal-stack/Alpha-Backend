@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <style>
+      :root {
+        --text: #111827;
+        --subtle: #6b7280;
+        --border: #e5e7eb;
+        --panel: #f9fafb;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 2rem;
+        color: var(--text);
+        background: #ffffff;
+      }
+
+      main {
+        max-width: 920px;
+        margin: 0 auto;
+      }
+
+      header {
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid var(--border);
+        padding-bottom: 0.75rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.75rem;
+      }
+
+      .meta {
+        margin-top: 0.5rem;
+        color: var(--subtle);
+        font-size: 0.95rem;
+      }
+
+      section {
+        margin-top: 1.25rem;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+        margin: 0 0 0.6rem 0;
+      }
+
+      .company-block {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.85rem 1rem;
+      }
+
+      .company-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem 1rem;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+
+      li {
+        margin-bottom: 0.45rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 0.55rem 0.65rem;
+        text-align: left;
+      }
+
+      th {
+        background: var(--panel);
+      }
+
+      footer {
+        margin-top: 1.8rem;
+        border-top: 1px solid var(--border);
+        padding-top: 0.75rem;
+        color: var(--subtle);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>{{ title }}</h1>
+        <div class="meta">Internal Analyst Briefing</div>
+      </header>
+
+      <section>
+        <h2>Company Information</h2>
+        <div class="company-block">
+          <div class="company-grid">
+            <div><strong>Company:</strong> {{ company_name }}</div>
+            <div><strong>Ticker:</strong> {{ ticker }}</div>
+            <div><strong>Sector:</strong> {{ sector or "N/A" }}</div>
+            <div><strong>Analyst:</strong> {{ analyst_name or "N/A" }}</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Executive Summary</h2>
+        <p>{{ summary }}</p>
+      </section>
+
+      <section>
+        <h2>Key Points</h2>
+        <ul>
+          {% for point in key_points %}
+          <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Risks</h2>
+        <ul>
+          {% for risk in risks %}
+          <li>{{ risk }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Recommendation</h2>
+        <p>{{ recommendation }}</p>
+      </section>
+
+      <section>
+        <h2>Metrics</h2>
+        {% if metrics %}
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for metric in metrics %}
+            <tr>
+              <td>{{ metric.name }}</td>
+              <td>{{ metric.value }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p>No metrics were provided for this briefing.</p>
+        {% endif %}
+      </section>
+
+      <footer>Generated at {{ generated_at }}</footer>
+    </main>
+  </body>
+</html>
